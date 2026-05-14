@@ -13,6 +13,26 @@ import zlib
 from dataclasses import dataclass
 from typing import Iterable, Sequence
 
+__title__ = "py-qr-gen"
+__version__ = "0.1.0"
+__author__ = "Sheldon Chang"
+__license__ = "MIT"
+
+__all__ = [
+    "QrError",
+    "QrCode",
+    "ErrorCorrection",
+    "make_wifi_payload",
+    "encode_text",
+    "encode_bytes",
+    "render_png",
+    "render_svg",
+    "write_png",
+    "write_svg",
+    "build_parser",
+    "main",
+]
+
 
 class QrError(ValueError):
     """Raised when input cannot fit into a QR code."""
@@ -634,6 +654,11 @@ def write_svg(path: str, matrix: Sequence[Sequence[bool]], *, scale: int, border
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Generate QR codes without third-party Python packages."
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     subparsers = parser.add_subparsers(dest="command")
 
